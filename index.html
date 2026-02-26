@@ -1,0 +1,1459 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VELORA | Premium Fashion & Clothing</title>
+
+    <!-- Google Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: #f8f5f2;
+        color: #111;
+      }
+
+      .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 25px 80px;
+        background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+        color: #fff;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+      }
+
+      .nav-left {
+        display: flex;
+        align-items: center;
+        gap: 0;
+        width: 100%;
+      }
+
+      .logo {
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: 3px;
+        background: linear-gradient(135deg, #c5a47e, #d4b896);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 50px;
+        margin-left: auto;
+      }
+
+      .nav-links a {
+        color: #fff;
+        text-decoration: none;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        position: relative;
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 1.2px;
+        cursor: pointer;
+      }
+
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        bottom: -8px;
+        left: 0;
+        width: 0;
+        height: 3px;
+        background: linear-gradient(90deg, #c5a47e, #d4b896);
+        transition: width 0.4s ease;
+        border-radius: 2px;
+      }
+
+      .nav-links a:hover::after {
+        width: 100%;
+      }
+
+      .nav-links a:hover {
+        color: #c5a47e;
+      }
+
+      /* HERO SECTION */
+      .hero {
+        height: 100vh;
+        background:
+          linear-gradient(
+            135deg,
+            rgba(26, 26, 26, 0.6) 0%,
+            rgba(45, 45, 45, 0.6) 100%
+          ),
+          url("https://images.pexels.com/photos/1926769/pexels-photo-1926769.jpeg?auto=compress&cs=tinysrgb&w=1600")
+            center/cover no-repeat;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(
+          ellipse at center,
+          transparent 0%,
+          rgba(0, 0, 0, 0.4) 100%
+        );
+        z-index: 1;
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 2;
+        animation: fadeInUp 1.2s ease;
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(40px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .hero h1 {
+        font-size: 80px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+        letter-spacing: -2px;
+        line-height: 1.1;
+      }
+
+      .hero p {
+        font-size: 24px;
+        text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.4);
+        font-weight: 300;
+        letter-spacing: 2px;
+        margin-bottom: 40px;
+      }
+
+      .btn {
+        padding: 16px 50px;
+        border: 2px solid #c5a47e;
+        background: linear-gradient(135deg, #c5a47e, #d4b896);
+        color: #fff;
+        cursor: pointer;
+        font-weight: 700;
+        transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        border-radius: 50px;
+        display: inline-block;
+        box-shadow: 0 10px 30px rgba(197, 164, 126, 0.3);
+      }
+
+      .btn:hover {
+        background: linear-gradient(135deg, #d4b896, #c5a47e);
+        transform: translateY(-5px) scale(1.05);
+        box-shadow: 0 20px 50px rgba(197, 164, 126, 0.5);
+      }
+
+      .btn:active {
+        transform: translateY(-2px) scale(0.98);
+      }
+
+      /* SECTION STYLING */
+      .section {
+        padding: 120px 80px;
+        position: relative;
+      }
+
+      .section.dark {
+        background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+        color: #fff;
+      }
+
+      .section h2 {
+        text-align: center;
+        margin-bottom: 80px;
+        font-size: 48px;
+        font-weight: 700;
+        position: relative;
+        letter-spacing: -1px;
+      }
+
+      .section h2::after {
+        content: "";
+        display: block;
+        width: 100px;
+        height: 4px;
+        background: linear-gradient(90deg, #c5a47e, #d4b896);
+        margin: 25px auto 0;
+        border-radius: 2px;
+      }
+
+      /* PREMIUM CARD STYLING */
+      .products {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 50px;
+        animation: fadeIn 0.8s ease;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .card {
+        background: #fff;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+        transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        border: 2px solid transparent;
+        position: relative;
+      }
+
+      .card::before {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        width: 100%;
+        height: 40%;
+        background: linear-gradient(
+          135deg,
+          rgba(197, 164, 126, 0.1) 0%,
+          rgba(212, 184, 150, 0.1) 100%
+        );
+        opacity: 0;
+        transition: opacity 0.5s ease;
+        z-index: 2;
+        pointer-events: none;
+      }
+
+      .card:hover {
+        transform: translateY(-20px) rotateX(5deg);
+        box-shadow: 0 40px 80px rgba(197, 164, 126, 0.25);
+        border-color: #c5a47e;
+      }
+
+      .card:hover::before {
+        opacity: 1;
+      }
+
+      .card-image {
+        position: relative;
+        height: 380px;
+        overflow: hidden;
+        display: block;
+        background: #f0f0f0;
+      }
+
+      .card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        display: block;
+      }
+
+      .card:hover img {
+        transform: scale(1.12) rotate(2deg);
+      }
+
+      .card-badge {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        background: linear-gradient(135deg, #c5a47e, #d4b896);
+        color: #fff;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        z-index: 10;
+        box-shadow: 0 5px 15px rgba(197, 164, 126, 0.3);
+      }
+
+      .card-body {
+        padding: 30px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .card h3 {
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        letter-spacing: -0.5px;
+      }
+
+      .card p {
+        font-size: 13px;
+        color: #888;
+        margin-bottom: 15px;
+        line-height: 1.6;
+      }
+
+      .price {
+        color: #c5a47e;
+        font-weight: 700;
+        margin: 15px 0;
+        font-size: 24px;
+        letter-spacing: 0.5px;
+      }
+
+      .card .btn {
+        width: 100%;
+        margin-top: 15px;
+        padding: 12px 0;
+        border-radius: 8px;
+      }
+
+      /* ABOUT SECTION */
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 80px;
+        align-items: center;
+      }
+
+      .about-text h3 {
+        font-size: 36px;
+        margin-bottom: 25px;
+        font-weight: 700;
+        position: relative;
+        letter-spacing: -1px;
+      }
+
+      .about-text h3::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 15px;
+        width: 5px;
+        height: 40px;
+        background: linear-gradient(180deg, #c5a47e, #d4b896);
+        border-radius: 3px;
+        margin-right: 15px;
+      }
+
+      .about-text h3 {
+        padding-left: 25px;
+      }
+
+      .about-text p {
+        font-size: 16px;
+        color: #666;
+        line-height: 1.9;
+        margin-bottom: 18px;
+      }
+
+      .about-image {
+        position: relative;
+        height: 500px;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 30px 70px rgba(0, 0, 0, 0.2);
+      }
+
+      .about-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.8s ease;
+      }
+
+      .about-image:hover img {
+        transform: scale(1.08);
+      }
+
+      /* FEATURES SECTION */
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 40px;
+      }
+
+      .feature-card {
+        background: rgba(255, 255, 255, 0.9);
+        padding: 40px;
+        border-radius: 12px;
+        text-align: center;
+        transition: all 0.4s ease;
+        border: 1px solid transparent;
+      }
+
+      .feature-card:hover {
+        background: #fff;
+        transform: translateY(-10px);
+        border-color: #c5a47e;
+        box-shadow: 0 20px 50px rgba(197, 164, 126, 0.15);
+      }
+
+      .feature-icon {
+        font-size: 56px;
+        margin-bottom: 20px;
+        color: #c5a47e;
+      }
+
+      .feature-card h3 {
+        font-size: 22px;
+        margin-bottom: 15px;
+        font-weight: 700;
+      }
+
+      .feature-card p {
+        font-size: 14px;
+        color: #666;
+        line-height: 1.7;
+      }
+
+      /* CONTACT SECTION */
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 80px;
+      }
+
+      .contact-info {
+        display: space-y-8;
+      }
+
+      .contact-item {
+        margin-bottom: 40px;
+        padding-bottom: 40px;
+        border-bottom: 2px solid rgba(197, 164, 126, 0.2);
+      }
+
+      .contact-item:last-child {
+        border-bottom: none;
+      }
+
+      .contact-item h4 {
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        color: #c5a47e;
+      }
+
+      .contact-item p {
+        font-size: 15px;
+        color: #fff;
+        line-height: 1.8;
+      }
+
+      .contact-form {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 50px;
+        border-radius: 16px;
+        border: 2px solid rgba(197, 164, 126, 0.3);
+        backdrop-filter: blur(10px);
+      }
+
+      .contact-form h3 {
+        font-size: 28px;
+        margin-bottom: 30px;
+        font-weight: 700;
+        color: #fff;
+      }
+
+      .form-group {
+        margin-bottom: 25px;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 10px;
+        font-weight: 600;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: #d4b896;
+      }
+
+      .form-group input,
+      .form-group textarea {
+        width: 100%;
+        padding: 14px 18px;
+        border: 2px solid rgba(197, 164, 126, 0.3);
+        border-radius: 8px;
+        font-family: "Poppins", sans-serif;
+        font-size: 14px;
+        background: rgba(255, 255, 255, 0.05);
+        color: #fff;
+        transition: all 0.3s ease;
+      }
+
+      .form-group input::placeholder,
+      .form-group textarea::placeholder {
+        color: rgba(255, 255, 255, 0.5);
+      }
+
+      .form-group input:focus,
+      .form-group textarea:focus {
+        outline: none;
+        border-color: #c5a47e;
+        background: rgba(255, 255, 255, 0.08);
+        box-shadow: 0 0 20px rgba(197, 164, 126, 0.2);
+      }
+
+      .form-group textarea {
+        resize: vertical;
+        min-height: 140px;
+      }
+
+      .contact-form .btn {
+        width: 100%;
+        margin-top: 10px;
+      }
+
+      /* FOOTER */
+      .footer {
+        background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+        color: #fff;
+        padding: 100px 80px 50px;
+        border-top: 2px solid rgba(197, 164, 126, 0.3);
+      }
+
+      .footer p {
+        letter-spacing: 1px;
+        font-weight: 300;
+      }
+
+      .footer-divider {
+        height: 2px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(197, 164, 126, 0.3),
+          transparent
+        );
+        margin: 30px 0;
+      }
+
+      .footer-bottom {
+        font-size: 13px;
+        color: #888;
+      }
+
+      /* CART */
+      .cart {
+        position: fixed;
+        right: 30px;
+        top: 140px;
+        background: #fff;
+        padding: 30px;
+        width: 380px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        border-radius: 16px;
+        border: 2px solid #f0f0f0;
+        z-index: 999;
+        max-height: 70vh;
+        overflow-y: auto;
+        animation: slideIn 0.4s ease;
+      }
+
+      @keyframes slideIn {
+        from {
+          opacity: 0;
+          transform: translateX(50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      @keyframes slideDown {
+        from {
+          opacity: 0;
+          transform: translateY(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .cart h3 {
+        margin-bottom: 20px;
+        font-size: 20px;
+        border-bottom: 3px solid #c5a47e;
+        padding-bottom: 15px;
+        color: #111;
+        font-weight: 700;
+      }
+
+      .cart-item {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 15px;
+        font-size: 14px;
+        padding: 12px 0;
+        border-bottom: 1px solid #f0f0f0;
+      }
+
+      .cart h4 {
+        margin-top: 15px;
+        text-align: right;
+        font-size: 20px;
+        color: #c5a47e;
+        padding-top: 15px;
+        border-top: 3px solid #c5a47e;
+        font-weight: 700;
+      }
+
+      @media (max-width: 768px) {
+        .navbar {
+          padding: 20px 40px;
+          flex-direction: column;
+          gap: 20px;
+        }
+
+        .nav-left {
+          gap: 40px;
+        }
+
+        .nav-links {
+          gap: 20px;
+          font-size: 12px;
+        }
+
+        .hero h1 {
+          font-size: 48px;
+        }
+
+        .section {
+          padding: 80px 40px;
+        }
+
+        .about-grid,
+        .contact-grid {
+          grid-template-columns: 1fr;
+          gap: 40px;
+        }
+
+        .features-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .cart {
+          right: 15px;
+          left: 15px;
+          width: auto;
+        }
+
+        .products {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="root"></div>
+
+    <!-- React CDN -->
+    <script
+      crossorigin
+      src="https://unpkg.com/react@18/umd/react.development.js"
+    ></script>
+    <script
+      crossorigin
+      src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"
+    ></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+  const productsData = [
+  {
+    id: 1,
+    name: "Luxury Black Jacket",
+    price: 120,
+    badge: "Premium",
+    image:
+      "https://images.pexels.com/photos/1040945/pexels-photo-1040945.jpeg",
+    description: "Premium wool blend with elegant design",
+  },
+  {
+    id: 2,
+    name: "Minimal White Shirt",
+    price: 70,
+    badge: "New",
+    image:
+      "https://images.pexels.com/photos/428338/pexels-photo-428338.jpeg",
+    description: "Clean aesthetic, comfortable cotton",
+  },
+  {
+    id: 3,
+    name: "Premium Hoodie",
+    price: 95,
+    badge: "Best",
+    image:
+      "https://images.pexels.com/photos/6311392/pexels-photo-6311392.jpeg",
+    description: "Soft fabric with premium finish",
+  },
+  {
+    id: 4,
+    name: "Streetwear Set",
+    price: 150,
+    badge: "Trending",
+    image:
+      "https://images.pexels.com/photos/3407857/pexels-photo-3407857.jpeg",
+    description: "Complete ensemble for trendsetter",
+  },
+  {
+    id: 5,
+    name: "Classic Denim Jacket",
+    price: 110,
+    badge: "Popular",
+    image:
+      "https://images.pexels.com/photos/1536619/pexels-photo-1536619.jpeg",
+    description: "Timeless piece for everyday style",
+  },
+  {
+    id: 6,
+    name: "Oversized T-Shirt",
+    price: 55,
+    badge: "Sale",
+    image:
+      "https://images.pexels.com/photos/298863/pexels-photo-298863.jpeg",
+    description: "Modern relaxed fit collection",
+  },
+];
+      function App() {
+        const [cart, setCart] = React.useState([]);
+        const [formSubmitted, setFormSubmitted] = React.useState(false);
+        const [formData, setFormData] = React.useState({
+          name: "",
+          email: "",
+          subject: "",
+          message: "",
+        });
+
+        const addToCart = (product) => {
+          setCart([...cart, product]);
+        };
+
+        const removeFromCart = (index) => {
+          setCart(cart.filter((item, i) => i !== index));
+        };
+
+        const scrollToSection = (id) => {
+          const element = document.getElementById(id);
+          if (element) {
+            element.scrollIntoView({ behavior: "smooth" });
+          }
+        };
+
+        const handleFormSubmit = (e) => {
+          e.preventDefault();
+          setFormSubmitted(true);
+          setFormData({ name: "", email: "", subject: "", message: "" });
+          setTimeout(() => setFormSubmitted(false), 5000);
+        };
+
+        const handleFormChange = (e) => {
+          const { name, value } = e.target;
+          setFormData((prev) => ({ ...prev, [name]: value }));
+        };
+
+        const total = cart.reduce((acc, item) => acc + item.price, 0);
+
+        return (
+          <>
+            <div className="navbar">
+              <div className="nav-left">
+                <div className="logo" onClick={() => scrollToSection("home")}>
+                  ✨ VELORA
+                </div>
+                <div className="nav-links">
+                  <a onClick={() => scrollToSection("home")}>Home</a>
+                  <a onClick={() => scrollToSection("shop")}>Shop</a>
+                  <a onClick={() => scrollToSection("about")}>About</a>
+                  <a onClick={() => scrollToSection("contact")}>Contact</a>
+                </div>
+              </div>
+            </div>
+
+            {/* HERO SECTION */}
+            <div className="hero" id="home">
+              <div className="hero-content">
+                <h1>Redefine Your Style</h1>
+                <p>LUXURY FASHION THAT SPEAKS CONFIDENCE</p>
+                <button className="btn" onClick={() => scrollToSection("shop")}>
+                  ✨ Explore Collection
+                </button>
+              </div>
+            </div>
+
+            {/* FEATURES SECTION */}
+            <div className="section dark">
+              <h2>WHY CHOOSE VELORA</h2>
+              <div className="features-grid">
+                <div className="feature-card">
+                  <div className="feature-icon">👑</div>
+                  <h3>Premium Quality</h3>
+                  <p>
+                    Handpicked fabrics from renowned global suppliers for
+                    unmatched comfort and durability
+                  </p>
+                </div>
+                <div className="feature-card">
+                  <div className="feature-icon">🌿</div>
+                  <h3>Sustainable Fashion</h3>
+                  <p>
+                    Eco-friendly production methods ensuring luxury without
+                    compromising our planet
+                  </p>
+                </div>
+                <div className="feature-card">
+                  <div className="feature-icon">🚚</div>
+                  <h3>Fast Delivery</h3>
+                  <p>
+                    Express worldwide shipping with real-time tracking for your
+                    peace of mind
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* SHOP SECTION */}
+            <div className="section" id="shop">
+              <h2>New Arrivals & Collections</h2>
+              <div className="products">
+                {productsData.map((product) => (
+                  <div className="card" key={product.id}>
+                    <div className="card-image">
+                      <img src={product.image} alt={product.name} />
+                      <div className="card-badge">{product.badge}</div>
+                    </div>
+                    <div className="card-body">
+                      <h3>{product.name}</h3>
+                      <p>{product.description}</p>
+                      <div className="price">${product.price}</div>
+                      <button
+                        className="btn"
+                        onClick={() => addToCart(product)}
+                      >
+                        🛒 Add to Cart
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* ABOUT SECTION */}
+            <div className="section dark" id="about">
+              <h2 style={{ color: "#fff", marginBottom: "80px" }}>
+                About VELORA
+              </h2>
+              <div className="about-grid">
+                <div className="about-text">
+                  <h3>Crafted Excellence Since 2015</h3>
+                  <p>
+                    VELORA was founded on the belief that luxury fashion should
+                    be accessible to everyone. We curate premium collections
+                    that embody elegance, quality, and innovation.
+                  </p>
+                  <p>
+                    Starting as a small atelier in New York, we have evolved
+                    into a global luxury brand trusted by fashion enthusiasts
+                    worldwide. Our commitment to exceptional quality and
+                    customer satisfaction remains unwavering.
+                  </p>
+                  <p>
+                    Every piece tells a story of craftsmanship, passion, and
+                    dedication. We believe fashion is more than just
+                    clothing—it's a form of self-expression and confidence.
+                  </p>
+                  <button className="btn" style={{ marginTop: "25px" }}>
+                    Learn Our Story
+                  </button>
+                </div>
+                <div className="about-image">
+                  <img
+  src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=600&q=80"
+  alt="VELORA About"
+/>
+                </div>
+              </div>
+            </div>
+
+            {/* CONTACT SECTION */}
+            <div className="section dark" id="contact">
+              <h2 style={{ color: "#fff", marginBottom: "80px" }}>
+                Get In Touch
+              </h2>
+              <div className="contact-grid">
+                <div className="contact-info">
+                  <div className="contact-item">
+                    <h4>📍 Location</h4>
+                    <p>
+                      123 Fashion Boulevard
+                      <br />
+                      New York, NY 10001
+                      <br />
+                      United States
+                    </p>
+                  </div>
+                  <div className="contact-item">
+                    <h4>📞 Call Us</h4>
+                    <p>
+                      +1 (555) 123-4567
+                      <br />
+                      Available 24/7
+                    </p>
+                  </div>
+                  <div className="contact-item">
+                    <h4>📧 Email</h4>
+                    <p>
+                      hello@velora.com
+                      <br />
+                      support@velora.com
+                    </p>
+                  </div>
+                  <div className="contact-item">
+                    <h4>⏰ Hours</h4>
+                    <p>
+                      Mon - Fri: 9:00 AM - 8:00 PM
+                      <br />
+                      Sat - Sun: 10:00 AM - 6:00 PM
+                    </p>
+                  </div>
+                </div>
+
+                <div className="contact-form">
+                  <h3>Send us a Message</h3>
+                  {formSubmitted && (
+                    <div
+                      style={{
+                        background: "rgba(76, 175, 80, 0.2)",
+                        border: "2px solid #4caf50",
+                        color: "#4caf50",
+                        padding: "15px",
+                        borderRadius: "8px",
+                        marginBottom: "20px",
+                        textAlign: "center",
+                        fontWeight: "600",
+                        animation: "slideDown 0.3s ease",
+                      }}
+                    >
+                      ✓ Thank you! Your message has been sent successfully.
+                      We'll respond soon!
+                    </div>
+                  )}
+                  <form onSubmit={handleFormSubmit}>
+                    <div className="form-group">
+                      <label>Full Name</label>
+                      <input
+                        type="text"
+                        name="name"
+                        placeholder="Your Name"
+                        value={formData.name}
+                        onChange={handleFormChange}
+                        required
+                      />
+                    </div>
+                    <div className="form-group">
+                      <label>Email Address</label>
+                      <input
+                        type="email"
+                        name="email"
+                        placeholder="your@email.com"
+                        value={formData.email}
+                        onChange={handleFormChange}
+                        required
+                      />
+                    </div>
+                    <div className="form-group">
+                      <label>Subject</label>
+                      <input
+                        type="text"
+                        name="subject"
+                        placeholder="How can we help?"
+                        value={formData.subject}
+                        onChange={handleFormChange}
+                        required
+                      />
+                    </div>
+                    <div className="form-group">
+                      <label>Message</label>
+                      <textarea
+                        name="message"
+                        placeholder="Your message here..."
+                        value={formData.message}
+                        onChange={handleFormChange}
+                        required
+                      ></textarea>
+                    </div>
+                    <button type="submit" className="btn">
+                      Send Message ✉️
+                    </button>
+                  </form>
+                </div>
+              </div>
+            </div>
+
+            {/* CART */}
+            {cart.length > 0 && (
+              <div className="cart">
+                <h3>🛍️ Your Cart ({cart.length})</h3>
+                {cart.map((item, index) => (
+                  <div className="cart-item" key={index}>
+                    <div>
+                      <strong>{item.name}</strong>
+                      <br />${item.price}
+                    </div>
+                    <button
+                      onClick={() => removeFromCart(index)}
+                      style={{
+                        background: "none",
+                        border: "none",
+                        color: "#c5a47e",
+                        cursor: "pointer",
+                        fontSize: "18px",
+                        fontWeight: "bold",
+                      }}
+                    >
+                      ✕
+                    </button>
+                  </div>
+                ))}
+                <h4>Total: ${total}</h4>
+              </div>
+            )}
+
+            {/* FOOTER */}
+            <div className="footer">
+              <div style={{ maxWidth: "1400px", margin: "0 auto" }}>
+                <div
+                  style={{
+                    display: "grid",
+                    gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))",
+                    gap: "50px",
+                    marginBottom: "50px",
+                  }}
+                >
+                  {/* Column 1 */}
+                  <div>
+                    <h3
+                      style={{
+                        fontSize: "24px",
+                        marginBottom: "20px",
+                        color: "#c5a47e",
+                        fontWeight: "700",
+                      }}
+                    >
+                      VELORA
+                    </h3>
+                    <p
+                      style={{
+                        fontSize: "14px",
+                        lineHeight: "1.8",
+                        color: "#ccc",
+                        marginBottom: "15px",
+                      }}
+                    >
+                      Experience luxury fashion with timeless elegance and
+                      contemporary design. VELORA brings premium quality to
+                      every wardrobe.
+                    </p>
+                  </div>
+
+                  {/* Column 2 */}
+                  <div>
+                    <h4
+                      style={{
+                        fontSize: "16px",
+                        marginBottom: "20px",
+                        fontWeight: "700",
+                        textTransform: "uppercase",
+                        letterSpacing: "1px",
+                      }}
+                    >
+                      Quick Links
+                    </h4>
+                    <ul style={{ listStyle: "none" }}>
+                      <li style={{ marginBottom: "10px" }}>
+                        <a
+                          onClick={() => scrollToSection("home")}
+                          style={{
+                            color: "#ccc",
+                            textDecoration: "none",
+                            cursor: "pointer",
+                            transition: "color 0.3s",
+                          }}
+                          onMouseEnter={(e) =>
+                            (e.target.style.color = "#c5a47e")
+                          }
+                          onMouseLeave={(e) => (e.target.style.color = "#ccc")}
+                        >
+                          Home
+                        </a>
+                      </li>
+                      <li style={{ marginBottom: "10px" }}>
+                        <a
+                          onClick={() => scrollToSection("shop")}
+                          style={{
+                            color: "#ccc",
+                            textDecoration: "none",
+                            cursor: "pointer",
+                            transition: "color 0.3s",
+                          }}
+                          onMouseEnter={(e) =>
+                            (e.target.style.color = "#c5a47e")
+                          }
+                          onMouseLeave={(e) => (e.target.style.color = "#ccc")}
+                        >
+                          Shop
+                        </a>
+                      </li>
+                      <li style={{ marginBottom: "10px" }}>
+                        <a
+                          onClick={() => scrollToSection("about")}
+                          style={{
+                            color: "#ccc",
+                            textDecoration: "none",
+                            cursor: "pointer",
+                            transition: "color 0.3s",
+                          }}
+                          onMouseEnter={(e) =>
+                            (e.target.style.color = "#c5a47e")
+                          }
+                          onMouseLeave={(e) => (e.target.style.color = "#ccc")}
+                        >
+                          About
+                        </a>
+                      </li>
+                      <li style={{ marginBottom: "10px" }}>
+                        <a
+                          onClick={() => scrollToSection("contact")}
+                          style={{
+                            color: "#ccc",
+                            textDecoration: "none",
+                            cursor: "pointer",
+                            transition: "color 0.3s",
+                          }}
+                          onMouseEnter={(e) =>
+                            (e.target.style.color = "#c5a47e")
+                          }
+                          onMouseLeave={(e) => (e.target.style.color = "#ccc")}
+                        >
+                          Contact
+                        </a>
+                      </li>
+                    </ul>
+                  </div>
+
+                  {/* Column 3 */}
+                  <div>
+                    <h4
+                      style={{
+                        fontSize: "16px",
+                        marginBottom: "20px",
+                        fontWeight: "700",
+                        textTransform: "uppercase",
+                        letterSpacing: "1px",
+                      }}
+                    >
+                      Support
+                    </h4>
+                    <ul style={{ listStyle: "none" }}>
+                      <li style={{ marginBottom: "10px" }}>
+                        <a
+                          href="#"
+                          style={{
+                            color: "#ccc",
+                            textDecoration: "none",
+                            cursor: "pointer",
+                            transition: "color 0.3s",
+                          }}
+                          onMouseEnter={(e) =>
+                            (e.target.style.color = "#c5a47e")
+                          }
+                          onMouseLeave={(e) => (e.target.style.color = "#ccc")}
+                        >
+                          FAQ
+                        </a>
+                      </li>
+                      <li style={{ marginBottom: "10px" }}>
+                        <a
+                          href="#"
+                          style={{
+                            color: "#ccc",
+                            textDecoration: "none",
+                            cursor: "pointer",
+                            transition: "color 0.3s",
+                          }}
+                          onMouseEnter={(e) =>
+                            (e.target.style.color = "#c5a47e")
+                          }
+                          onMouseLeave={(e) => (e.target.style.color = "#ccc")}
+                        >
+                          Shipping Info
+                        </a>
+                      </li>
+                      <li style={{ marginBottom: "10px" }}>
+                        <a
+                          href="#"
+                          style={{
+                            color: "#ccc",
+                            textDecoration: "none",
+                            cursor: "pointer",
+                            transition: "color 0.3s",
+                          }}
+                          onMouseEnter={(e) =>
+                            (e.target.style.color = "#c5a47e")
+                          }
+                          onMouseLeave={(e) => (e.target.style.color = "#ccc")}
+                        >
+                          Returns
+                        </a>
+                      </li>
+                      <li style={{ marginBottom: "10px" }}>
+                        <a
+                          href="#"
+                          style={{
+                            color: "#ccc",
+                            textDecoration: "none",
+                            cursor: "pointer",
+                            transition: "color 0.3s",
+                          }}
+                          onMouseEnter={(e) =>
+                            (e.target.style.color = "#c5a47e")
+                          }
+                          onMouseLeave={(e) => (e.target.style.color = "#ccc")}
+                        >
+                          Size Guide
+                        </a>
+                      </li>
+                    </ul>
+                  </div>
+
+                  {/* Column 4 */}
+                  <div>
+                    <h4
+                      style={{
+                        fontSize: "16px",
+                        marginBottom: "20px",
+                        fontWeight: "700",
+                        textTransform: "uppercase",
+                        letterSpacing: "1px",
+                      }}
+                    >
+                      Follow Us
+                    </h4>
+                    <div
+                      style={{
+                        display: "flex",
+                        gap: "15px",
+                        marginBottom: "20px",
+                      }}
+                    >
+                      <a
+                        href="#"
+                        style={{
+                          color: "#c5a47e",
+                          fontSize: "20px",
+                          textDecoration: "none",
+                          transition: "transform 0.3s",
+                          cursor: "pointer",
+                        }}
+                        onMouseEnter={(e) =>
+                          (e.target.style.transform = "scale(1.3)")
+                        }
+                        onMouseLeave={(e) =>
+                          (e.target.style.transform = "scale(1)")
+                        }
+                      >
+                        f
+                      </a>
+                      <a
+                        href="#"
+                        style={{
+                          color: "#c5a47e",
+                          fontSize: "20px",
+                          textDecoration: "none",
+                          transition: "transform 0.3s",
+                          cursor: "pointer",
+                        }}
+                        onMouseEnter={(e) =>
+                          (e.target.style.transform = "scale(1.3)")
+                        }
+                        onMouseLeave={(e) =>
+                          (e.target.style.transform = "scale(1)")
+                        }
+                      >
+                        𝕏
+                      </a>
+                      <a
+                        href="#"
+                        style={{
+                          color: "#c5a47e",
+                          fontSize: "20px",
+                          textDecoration: "none",
+                          transition: "transform 0.3s",
+                          cursor: "pointer",
+                        }}
+                        onMouseEnter={(e) =>
+                          (e.target.style.transform = "scale(1.3)")
+                        }
+                        onMouseLeave={(e) =>
+                          (e.target.style.transform = "scale(1)")
+                        }
+                      >
+                        📷
+                      </a>
+                      <a
+                        href="#"
+                        style={{
+                          color: "#c5a47e",
+                          fontSize: "20px",
+                          textDecoration: "none",
+                          transition: "transform 0.3s",
+                          cursor: "pointer",
+                        }}
+                        onMouseEnter={(e) =>
+                          (e.target.style.transform = "scale(1.3)")
+                        }
+                        onMouseLeave={(e) =>
+                          (e.target.style.transform = "scale(1)")
+                        }
+                      >
+                        ▶
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  style={{
+                    borderTop: "2px solid rgba(197, 164, 126, 0.2)",
+                    paddingTop: "30px",
+                    display: "grid",
+                    gridTemplateColumns: "1fr 1fr",
+                    gap: "30px",
+                    alignItems: "center",
+                  }}
+                >
+                  <div>
+                    <p
+                      style={{
+                        fontSize: "13px",
+                        color: "#aaa",
+                        letterSpacing: "0.5px",
+                      }}
+                    >
+                      © 2026 VELORA Fashion. All Rights Reserved.
+                    </p>
+                  </div>
+                  <div style={{ textAlign: "right" }}>
+                    <a
+                      href="#"
+                      style={{
+                        color: "#c5a47e",
+                        textDecoration: "none",
+                        marginRight: "20px",
+                        fontSize: "12px",
+                        textTransform: "uppercase",
+                        letterSpacing: "1px",
+                      }}
+                    >
+                      Privacy
+                    </a>
+                    <a
+                      href="#"
+                      style={{
+                        color: "#c5a47e",
+                        textDecoration: "none",
+                        marginRight: "20px",
+                        fontSize: "12px",
+                        textTransform: "uppercase",
+                        letterSpacing: "1px",
+                      }}
+                    >
+                      Terms
+                    </a>
+                    <a
+                      href="#"
+                      style={{
+                        color: "#c5a47e",
+                        textDecoration: "none",
+                        fontSize: "12px",
+                        textTransform: "uppercase",
+                        letterSpacing: "1px",
+                      }}
+                    >
+                      Cookies
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <p
+                style={{
+                  textAlign: "center",
+                  marginTop: "30px",
+                  fontSize: "12px",
+                  color: "#999",
+                  fontStyle: "italic",
+                }}
+              >
+                Crafted with elegance and precision | Premium Fashion Excellence
+              </p>
+            </div>
+          </>
+        );
+      }
+
+      ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+    </script>
+  </body>
+</html>
